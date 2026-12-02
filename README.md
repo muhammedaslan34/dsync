@@ -1,5 +1,28 @@
 # dsync
 
+<p align="center">
+  <a href="https://github.com/muhammedaslan34/dsync/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/muhammedaslan34/dsync/total?style=for-the-badge&logo=github&label=Total%20downloads&color=2ea44f"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Latest release downloads" src="https://img.shields.io/github/downloads/muhammedaslan34/dsync/latest/total?style=for-the-badge&logo=github&label=Latest%20release&color=0969da"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/muhammedaslan34/dsync?style=for-the-badge&label=Version&color=8250df"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/muhammedaslan34/dsync?style=for-the-badge&logo=github&color=e3b341"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/muhammedaslan34/dsync?style=for-the-badge&color=6e7781"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Windows" src="https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Arch Linux" src="https://img.shields.io/badge/Arch%20Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="iOS" src="https://img.shields.io/badge/iOS-000000?style=flat-square&logo=ios&logoColor=white"></a>
+</p>
+
+<details>
+<summary><b>📈 Star history</b></summary>
+<br>
+<a href="https://star-history.com/#muhammedaslan34/dsync&Date"><img alt="Star history chart" src="https://api.star-history.com/svg?repos=muhammedaslan34/dsync&type=Date"></a>
+</details>
+
 Send text, files and whole folders of any size between your computers and your phone,
 share the clipboard, and control another computer's screen. Windows, macOS, Linux, Android
 and iPhone, straight across your own network and encrypted end to end.
