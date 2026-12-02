@@ -1,0 +1,35 @@
+# Counts release downloads per platform and refreshes the badges at the top
+# of README.md (between the DOWNLOADS markers). Runs every 6 hours, after
+# each release, and on demand from the Actions tab.
+name: Download stats
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-stats
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count downloads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/download-stats.py
+      - name: Commit README
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update download stats [skip ci]"
+          git push
