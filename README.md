@@ -8,14 +8,16 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/muhammedaslan34/dsync?style=for-the-badge&color=6e7781"></a>
 </p>
 
+<!-- DOWNLOADS:START - updated automatically, do not edit -->
 <p align="center">
-  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Windows" src="https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white"></a>
-  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="macOS" src="https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white"></a>
-  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black"></a>
-  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Arch Linux" src="https://img.shields.io/badge/Arch%20Linux-1793D1?style=flat-square&logo=archlinux&logoColor=white"></a>
-  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
-  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="iOS" src="https://img.shields.io/badge/iOS-000000?style=flat-square&logo=ios&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Android: 92 downloads" src="https://img.shields.io/badge/Android-92%20downloads-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Windows: 75 downloads" src="https://img.shields.io/badge/Windows-75%20downloads-0078D6?style=for-the-badge&logo=windows&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Linux: 72 downloads" src="https://img.shields.io/badge/Linux-72%20downloads-FCC624?style=for-the-badge&logo=linux&logoColor=black"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="iOS: 71 downloads" src="https://img.shields.io/badge/iOS-71%20downloads-000000?style=for-the-badge&logo=ios&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="macOS: 37 downloads" src="https://img.shields.io/badge/macOS-37%20downloads-000000?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://github.com/muhammedaslan34/dsync/releases/latest"><img alt="Arch Linux: 18 downloads" src="https://img.shields.io/badge/Arch%20Linux-18%20downloads-1793D1?style=for-the-badge&logo=archlinux&logoColor=white"></a>
 </p>
+<!-- DOWNLOADS:END -->
 
 <details>
 <summary><b>📈 Star history</b></summary>
