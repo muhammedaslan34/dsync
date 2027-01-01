@@ -16,6 +16,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options/linux"
 
 	"dsync/internal/config"
+	"dsync/internal/controlbar"
 )
 
 //go:embed all:frontend/dist
@@ -25,6 +26,9 @@ var assets embed.FS
 var appIcon []byte
 
 func main() {
+	if runControlBar(os.Args) {
+		os.Exit(controlbar.Main())
+	}
 	cfg, err := config.Load()
 	if err != nil {
 		log.Fatal(err)

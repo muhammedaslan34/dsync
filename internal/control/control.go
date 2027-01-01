@@ -196,19 +196,32 @@ func Bitrate(resolution string, fps int, quality string) int {
 	return max(5000, min(kbps, 150000))
 }
 
+// Stream is a running Moonlight window.
+type Stream struct {
+	cmd  *exec.Cmd
+	done chan struct{}
+}
+
+// Done closes when Moonlight quits.
+func (s *Stream) Done() <-chan struct{} { return s.done }
+
+// Stop closes Moonlight and waits until it is gone.
+func (s *Stream) Stop() { stopProcess(s.cmd, s.done) }
+
 // Stream opens a Moonlight window controlling host's desktop. It returns
-// once Moonlight has started; the returned channel closes when it quits.
-func (m Moonlight) Stream(host string, o StreamOptions) (<-chan struct{}, error) {
+// once Moonlight has started.
+func (m Moonlight) Stream(host string, o StreamOptions) (*Stream, error) {
 	cmd := m.command(nil, append([]string{"stream", host, DesktopApp}, o.args()...)...)
+	ownGroup(cmd)
 	if err := cmd.Start(); err != nil {
 		return nil, err
 	}
-	done := make(chan struct{})
+	s := &Stream{cmd: cmd, done: make(chan struct{})}
 	go func() {
 		cmd.Wait()
-		close(done)
+		close(s.done)
 	}()
-	return done, nil
+	return s, nil
 }
 
 // Sunshine is the Sunshine host on this computer.

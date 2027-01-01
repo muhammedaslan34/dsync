@@ -110,6 +110,7 @@ export namespace node {
 	    os: string;
 	    configurable: boolean;
 	    pointerAdjustable: boolean;
+	    bar: boolean;
 	    displays: proto.Display[];
 	    screen: string;
 	    error?: string;
@@ -123,6 +124,7 @@ export namespace node {
 	        this.os = source["os"];
 	        this.configurable = source["configurable"];
 	        this.pointerAdjustable = source["pointerAdjustable"];
+	        this.bar = source["bar"];
 	        this.displays = this.convertValues(source["displays"], proto.Display);
 	        this.screen = source["screen"];
 	        this.error = source["error"];
@@ -156,6 +158,8 @@ export namespace node {
 	    zoom: boolean;
 	    mouse: string;
 	    pointerSpeed: number;
+	    clipboard: boolean;
+	    localSize: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new ControlOptions(source);
@@ -172,6 +176,8 @@ export namespace node {
 	        this.zoom = source["zoom"];
 	        this.mouse = source["mouse"];
 	        this.pointerSpeed = source["pointerSpeed"];
+	        this.clipboard = source["clipboard"];
+	        this.localSize = source["localSize"];
 	    }
 	}
 	export class FileInfo {

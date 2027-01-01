@@ -389,6 +389,12 @@ type ControlOptions struct {
 	// PointerSpeed makes this computer's pointer faster (> 0) or slower
 	// while controlling, -2..2; 0 leaves it alone.
 	PointerSpeed int `json:"pointerSpeed"`
+	// Clipboard puts what is copied here on the other computer's clipboard
+	// while controlling it, whether or not clipboard sync is on.
+	Clipboard bool `json:"clipboard"`
+	// LocalSize is this computer's screen size, e.g. "1920x1080", to work
+	// out the stream's size again when switching to another screen.
+	LocalSize string `json:"localSize"`
 }
 
 // Pointer speed changes go through these so tests don't touch the real
@@ -421,6 +427,7 @@ type ControlInfo struct {
 	// PointerAdjustable means this computer's pointer speed can be changed
 	// while controlling.
 	PointerAdjustable bool            `json:"pointerAdjustable"`
+	Bar               bool            `json:"bar"` // the control bar is shown while controlling
 	Displays          []proto.Display `json:"displays"`
 	Screen            string          `json:"screen"`
 	Error             string          `json:"error,omitempty"`
@@ -439,7 +446,7 @@ func (n *Node) ControlInfo(ctx context.Context, peerID string) ControlInfo {
 	if p == nil || !paired {
 		return ControlInfo{Error: "not paired"}
 	}
-	info := ControlInfo{OS: peer.OS, PointerAdjustable: control.PointerAdjustable()}
+	info := ControlInfo{OS: peer.OS, PointerAdjustable: control.PointerAdjustable(), Bar: n.openControlBar != nil}
 	st, err := n.cl.ControlStatus(ctx, n.peerAddr(peer), t.Fingerprint)
 	if err != nil {
 		info.Error = err.Error()
@@ -574,6 +581,7 @@ func (n *Node) runControl(ctx context.Context, peer Peer, fp string, opts Contro
 	if screen == "" {
 		screen = st.Screen // keep the current choice unless asked
 	}
+	n.stopSession(peer.ID) // one Moonlight per computer; this one replaces it
 	if st.Configurable && (screen != st.Screen || match != st.MatchResolution) {
 		state("configuring", "Setting up the screen on "+peer.Name+"…")
 		if _, err := n.cl.ControlConfigure(ctx, addr, fp, proto.ControlConfigure{Screen: screen, MatchResolution: match}); err != nil {
@@ -582,7 +590,7 @@ func (n *Node) runControl(ctx context.Context, peer Peer, fp string, opts Contro
 		for i := 0; i < 40 && !control.SunshineReachable(host); i++ {
 			time.Sleep(500 * time.Millisecond)
 		}
-		st.MatchResolution = match
+		st.Screen, st.MatchResolution = screen, match
 	}
 	stream.MatchHost = st.Configurable && st.MatchResolution
 
@@ -597,11 +605,12 @@ func (n *Node) runControl(ctx context.Context, peer Peer, fp string, opts Contro
 	}
 
 	state("streaming", "Opening Moonlight…")
-	done, err := ml.Stream(host, stream)
+	moonlight, err := ml.Stream(host, stream)
 	if err != nil {
 		return err
 	}
-	n.adjustPointerWhile(opts.PointerSpeed, done)
+	n.adjustPointerWhile(opts.PointerSpeed, moonlight.Done())
+	n.startSession(ctx, peer, addr, fp, opts, st, moonlight)
 	return nil
 }
 

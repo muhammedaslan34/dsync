@@ -37,6 +37,9 @@ type Board interface {
 	// Watch reports clipboard changes made after it starts, until ctx ends.
 	Watch(ctx context.Context) <-chan Content
 	Write(ctx context.Context, c Content) error
+	// Read returns what is on the clipboard now; its Data is empty if that
+	// is nothing dsync can share.
+	Read(ctx context.Context) Content
 }
 
 // imagePoll is how often the clipboard is checked for a new image. Some
@@ -62,6 +65,15 @@ func (system) Write(ctx context.Context, c Content) error {
 	}
 	_, err := clipboard.Write(ctx, f, c.Data)
 	return err
+}
+
+func (system) Read(ctx context.Context) Content {
+	secret, _ := clipboard.Sensitive(ctx)
+	if b, err := clipboard.Read(ctx, clipboard.FmtText); err == nil && len(b) > 0 {
+		return Content{Kind: Text, Data: b, Sensitive: secret}
+	}
+	b, _ := clipboard.Read(ctx, clipboard.FmtImage)
+	return Content{Kind: Image, Data: b, Sensitive: secret}
 }
 
 func (system) Watch(ctx context.Context) <-chan Content {

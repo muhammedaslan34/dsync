@@ -132,6 +132,14 @@
             {/if}
           </div>
 
+          <label class="switch-row">
+            <span class="switch-text">
+              <span>{t('control.clipboard')}</span>
+              <span class="muted small">{t('control.clipboardHint', { name: peer.name })}</span>
+            </span>
+            <input type="checkbox" class="switch" role="switch" bind:checked={options.clipboard} />
+          </label>
+
           <div class="opt-row">
             <div class="opt">
               <span class="opt-label">{t('control.window')}</span>
@@ -152,6 +160,7 @@
 
           <div class="ctl-tips muted small">
             <div><b>{t('control.tipsControlling')}</b> {t('control.tipsKeys', { stop: 'Ctrl+Alt+Shift+Q', full: 'Ctrl+Alt+Shift+X' })}</div>
+            {#if info.bar}<div><b>{t('control.tipsBar')}</b> {t('control.tipsBarText')}</div>{/if}
             <div><b>{t('control.tipsZoom')}</b> {info.os === 'windows' ? t('control.zoomWin') : t('control.zoomGnome', { keys: 'Super+Alt+8' })}</div>
           </div>
           {#if info.error}<p class="form-error"><Icon name="alert" size={14} /> {info.error}</p>{/if}

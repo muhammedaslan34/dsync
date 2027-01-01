@@ -17,6 +17,7 @@ import (
 	"dsync/internal/clip"
 	"dsync/internal/config"
 	"dsync/internal/control"
+	"dsync/internal/controlbar"
 	"dsync/internal/discovery"
 	"dsync/internal/node"
 	"dsync/internal/proto"
@@ -52,6 +53,9 @@ func NewApp(cfg *config.Config) (*App, error) {
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
 	a.node.SetClipboard(clip.System())
+	if controlbar.Available() {
+		a.node.SetControlBar(a.openControlBar)
+	}
 	if wruntime.InitializeNotifications(ctx) == nil {
 		a.notifications = true
 		wruntime.OnNotificationResponse(ctx, a.onNotificationClick)

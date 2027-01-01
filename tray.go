@@ -188,6 +188,10 @@ func (a *App) onEvent(event string, data any) {
 		a.updateTray()
 	case node.EventPairRequest, node.EventControlPIN:
 		a.showWindow() // it needs someone here
+	case node.EventControl:
+		if data.(node.ControlState).Step == "error" {
+			a.showWindow() // also when it was started from the control bar
+		}
 	case node.EventMessage:
 		m := data.(node.Message)
 		if m.Incoming && m.File == nil && a.windowHidden() {

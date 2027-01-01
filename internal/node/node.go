@@ -110,6 +110,9 @@ type Node struct {
 	phones phoneState
 	// controls are remote control setups in progress, by peer id.
 	controls map[string]context.CancelFunc
+	// sessions are the computers being controlled from here, by peer id.
+	sessions       map[string]*controlSession
+	openControlBar OpenControlBar
 	// controlPINs are automatic Sunshine PIN submissions waiting for the
 	// person at this computer to approve them.
 	controlPINs map[string]*pendingControlPIN
@@ -138,6 +141,7 @@ func New(cfg *config.Config, emit func(event string, data any)) (*Node, error) {
 		freeSpace:         freeSpace,
 		folderReps:        map[int64]func(int64){},
 		controls:          map[string]context.CancelFunc{},
+		sessions:          map[string]*controlSession{},
 		controlPINs:       map[string]*pendingControlPIN{},
 		incoming:          map[string]*pendingIncoming{},
 		incomingDecisions: map[string]*incomingDecision{},

@@ -258,6 +258,20 @@ bigger sizes on Windows use the Sunshine login saved in dsync on that PC. While
 controlling, Ctrl+Alt+Shift+Q stops and Ctrl+Alt+Shift+X switches fullscreen; to zoom into
 one spot, use the controlled computer's magnifier (Win and + on Windows).
 
+**Toolbar (Linux):** while you control a computer, a thin handle sits in the middle of the
+top edge of your screen. Move the pointer onto it for buttons to switch to another of that
+computer's screens, share the clipboard, switch between fullscreen and a window, and stop.
+Switching screens or the window opens Moonlight again, which takes a few seconds. The screen
+buttons need the same things as choosing a screen above. In *Game* mouse mode the pointer is
+captured, so press Ctrl+Alt+Shift+Z first. The handle stays on top of other windows until
+you stop. It needs X11 or XWayland.
+
+**Copy and paste while controlling:** text and images you copy on your computer can be
+pasted on the one you control, also when *Sync clipboard* is off. It goes only to that
+computer, only while Moonlight is open, and only if it lets yours control it; secrets from
+password managers are never sent. To also paste the other way, turn on *Sync clipboard* on
+both. Turn it off with the switch in the control window or the toolbar's clipboard button.
+
 Only one dsync (app or `dsync serve`) can run per computer, since both use the same ports.
 
 Command-line tool:

@@ -18,6 +18,7 @@ type fakeBoard struct {
 	mu       sync.Mutex
 	changes  chan clip.Content
 	written  []clip.Content
+	current  clip.Content // what Read returns
 	reencode bool
 }
 
@@ -35,6 +36,8 @@ func (f *fakeBoard) Write(ctx context.Context, c clip.Content) error {
 	f.changes <- c
 	return nil
 }
+
+func (f *fakeBoard) Read(ctx context.Context) clip.Content { return f.current }
 
 func (f *fakeBoard) Copy(c clip.Content) { f.changes <- c }
 

@@ -112,6 +112,10 @@ type ClipboardData struct {
 	Text     string `json:"text,omitempty"`
 	Image    []byte `json:"image,omitempty"` // PNG
 	FromName string `json:"from_name,omitempty"`
+	// Control means the sender is controlling this computer and shares its
+	// clipboard for that; allowed with the remote control permission, even
+	// if clipboard sync is off.
+	Control bool `json:"control,omitempty"`
 }
 
 // ControlStatus is the remote control state of a computer

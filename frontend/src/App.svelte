@@ -131,6 +131,10 @@
       if (control && control.peer.id === s.peerId) {
         control.state = { ...s, pin: s.pin || (s.step === 'pairing' ? control.state.pin : '') }
         if (s.step === 'canceled') control = null
+      } else if (!control && s.step === 'error') {
+        // Started from the control bar, e.g. switching screens.
+        const peer = peers.find((p) => p.id === s.peerId)
+        if (peer) control = { peer, state: s, info: null, options: loadControlOptions(peer.id) }
       }
     })
     EventsOn('control:pin', (p) => { controlPins = [...controlPins, p] })
@@ -413,7 +417,7 @@
   // Remote control starts with an options step; choices are remembered
   // per device.
   function loadControlOptions(id) {
-    const defaults = { screen: '', resolution: '', displayMode: 'fullscreen', fps: 60, quality: 'high', sharpText: false, mouse: 'desktop', pointerSpeed: 0 }
+    const defaults = { screen: '', resolution: '', displayMode: 'fullscreen', fps: 60, quality: 'high', sharpText: false, mouse: 'desktop', pointerSpeed: 0, clipboard: true }
     try {
       return { ...defaults, ...JSON.parse(localStorage.getItem('control:' + id) || '{}') }
     } catch {
@@ -427,12 +431,16 @@
     if (control?.peer.id === d.id) control.info = info
   }
 
+  function localSize() {
+    const dpr = window.devicePixelRatio || 1
+    return [Math.round(screen.width * dpr), Math.round(screen.height * dpr)]
+  }
+
   // fullSize is the stream size for "Full size": this screen's real
   // resolution, or the other computer's screen if that's smaller, so
   // nothing gets squeezed or stretched more than needed.
   function fullSize(info, screenId) {
-    const dpr = window.devicePixelRatio || 1
-    const mine = [Math.round(screen.width * dpr), Math.round(screen.height * dpr)]
+    const mine = localSize()
     const ds = info?.displays ?? []
     const d = ds.find((x) => x.id === (screenId || info?.screen)) ?? ds.find((x) => x.primary)
     if (d?.width && d.width * d.height < mine[0] * mine[1]) return `${d.width}x${d.height}`
@@ -446,7 +454,7 @@
     const zoom = !!opts.resolution
     const resolution = zoom ? opts.resolution : fullSize(control.info, opts.screen)
     try {
-      await StartControl(d.id, { ...opts, resolution, zoom })
+      await StartControl(d.id, { ...opts, resolution, zoom, localSize: localSize().join('x') })
     } catch (e) {
       control.state = { step: 'error', message: String(e) }
     }

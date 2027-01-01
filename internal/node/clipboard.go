@@ -97,20 +97,28 @@ func (n *Node) clipLoop(ctx context.Context) {
 		return
 	}
 	for c := range board.Watch(ctx) {
-		if !n.clipboardOn() || !n.shouldSend(c) {
+		if (!n.clipboardOn() && len(n.clipboardSessions()) == 0) || !n.shouldSend(c) {
 			continue
 		}
 		n.sendClipboard(ctx, c)
 	}
 }
 
-// shouldSend filters out content we must not or need not send.
-func (n *Node) shouldSend(c clip.Content) bool {
+// shareable reports whether content may leave this computer at all.
+func shareable(c clip.Content) bool {
 	switch {
 	case c.Sensitive, len(c.Data) == 0:
 		return false // passwords from password managers stay here
 	case c.Kind == clip.Text && len(c.Data) > maxClipText,
 		c.Kind == clip.Image && len(c.Data) > maxClipImage:
+		return false
+	}
+	return true
+}
+
+// shouldSend filters out content we must not or need not send.
+func (n *Node) shouldSend(c clip.Content) bool {
+	if !shareable(c) {
 		return false
 	}
 	h := c.Hash()
@@ -126,18 +134,29 @@ func (n *Node) shouldSend(c clip.Content) bool {
 	return true
 }
 
-func (n *Node) sendClipboard(ctx context.Context, c clip.Content) {
+func (n *Node) clipboardMessage(c clip.Content) proto.ClipboardData {
 	msg := proto.ClipboardData{Kind: c.Kind, FromName: n.Self().Name}
 	if c.Kind == clip.Text {
 		msg.Text = string(c.Data)
 	} else {
 		msg.Image = c.Data
 	}
+	return msg
+}
+
+// sendClipboard sends content to the computers being controlled from here
+// and, with clipboard sync on, to the other paired devices.
+func (n *Node) sendClipboard(ctx context.Context, c clip.Content) {
+	msg := n.clipboardMessage(c)
+	sessions := n.clipboardSessions()
 
 	type target struct{ addr, fp string }
 	var targets []target
 	n.mu.Lock()
 	for _, p := range n.peers {
+		if !n.cfg.ClipboardSync || sessions[p.ID] != nil {
+			continue
+		}
 		if t, ok := n.cfg.TrustedByID(p.ID); ok && p.Online {
 			targets = append(targets, target{p.Addr, t.Fingerprint})
 		}
@@ -145,6 +164,13 @@ func (n *Node) sendClipboard(ctx context.Context, c clip.Content) {
 	n.mu.Unlock()
 
 	var wg sync.WaitGroup
+	for _, s := range sessions {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			n.sendToSession(ctx, s, c)
+		}()
+	}
 	for _, t := range targets {
 		wg.Add(1)
 		go func() {
@@ -161,7 +187,10 @@ func (n *Node) sendClipboard(ctx context.Context, c clip.Content) {
 var errClipboardOff = errors.New("clipboard sync is off on this device")
 
 func (n *Node) handleClipboard(w http.ResponseWriter, r *http.Request, from config.TrustedPeer) {
-	if !n.clipboardOn() {
+	// A device allowed to control this computer may also hand over its
+	// clipboard while doing so: it could type the same text anyway.
+	on := n.clipboardOn()
+	if !on && !from.CanControl {
 		http.Error(w, errClipboardOff.Error(), http.StatusForbidden)
 		return
 	}
@@ -177,6 +206,10 @@ func (n *Node) handleClipboard(w http.ResponseWriter, r *http.Request, from conf
 	var msg proto.ClipboardData
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxClipImage*4/3+64<<10)).Decode(&msg); err != nil {
 		http.Error(w, "bad clipboard data", http.StatusBadRequest)
+		return
+	}
+	if !on && !msg.Control {
+		http.Error(w, errClipboardOff.Error(), http.StatusForbidden)
 		return
 	}
 	c := clip.Content{Kind: msg.Kind}

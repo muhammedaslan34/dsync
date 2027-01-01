@@ -189,7 +189,7 @@ func withDefaultTimeout(ctx context.Context, d time.Duration) (context.Context, 
 }
 
 // SendClipboard puts content on the paired device's clipboard, if it has
-// clipboard sync on.
+// clipboard sync on or lets this computer control it (see ClipboardData).
 func (c *Client) SendClipboard(ctx context.Context, addr, fp string, d proto.ClipboardData) error {
 	return c.postJSON(ctx, addr, fp, "/api/v1/clipboard", d, nil, http.StatusNoContent)
 }

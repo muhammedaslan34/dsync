@@ -3,6 +3,15 @@
 All notable changes to dsync. Downloads for every version are on the
 [releases page](https://github.com/muhammedaslan34/dsync/releases).
 
+## Unreleased
+
+- **Toolbar while controlling (Linux):** move the pointer to the middle of the top edge of
+  the screen for a toolbar that switches between the other computer's screens, shares the
+  clipboard, switches between fullscreen and a window, and stops.
+- **Copy and paste while controlling:** text and images you copy on this computer can be
+  pasted on the one you control, without turning on clipboard sync. Both computers need
+  this version. It can be turned off in the control window or the toolbar.
+
 ## 1.0.12 — 2026-10-01
 
 - **Phone to phone:** on one phone tap *Connect a phone* to show a QR code, and scan it
